@@ -790,6 +790,16 @@ const server = http.createServer(async (req, res) => {
     if ((req.method === "GET" || req.method === "HEAD") && pathname === "/favicon.ico") {
       return sendNoContent(res);
     }
+    // Google Search Console site verification
+    if ((req.method === "GET" || req.method === "HEAD") && pathname === "/googledbc01363c0f9e1c3.html") {
+      const body = "google-site-verification: googledbc01363c0f9e1c3.html";
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": Buffer.byteLength(body),
+        "Cache-Control": "no-cache"
+      });
+      return res.end(req.method === "HEAD" ? "" : body);
+    }
     if (pathname.startsWith("/api/")) {
       if (pathname === "/api/content") {
         if (req.method !== "GET") return sendJson(res, 405, { error: "Method Not Allowed" });
