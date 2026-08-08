@@ -729,9 +729,24 @@ async function handleAdminApi(req, res, method, pathname) {
   return sendJson(res, 404, { error: "Not found" });
 }
 
-/* ----------------------------------- server ----------------------------------- */
+/* ----------------------------------- connection & server ----------------------------------- */
+
+let isConnected = false;
+let connectPromise = null;
+
+export async function ensureBackendConnected() {
+  if (isConnected) return;
+  if (!connectPromise) {
+    connectPromise = (async () => {
+      await store.ensureSeed();
+      isConnected = true;
+    })();
+  }
+  return connectPromise;
+}
 
 const server = http.createServer(async (req, res) => {
+  await ensureBackendConnected();
   setSecurityHeaders(req, res);
   if (!originOk(req)) return sendJson(res, 403, { error: "Cross-origin request rejected" });
 
@@ -773,8 +788,6 @@ const server = http.createServer(async (req, res) => {
     if (!res.headersSent) sendJson(res, 500, { error: "Internal server error" });
   }
 });
-
-await store.ensureSeed();
 
 if (!process.env.VERCEL) {
   server.listen(PORT, () => {
