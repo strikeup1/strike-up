@@ -1,0 +1,12 @@
+[
+  {
+    "id": "dl-1",
+    "platform": "Android",
+    "version": "1.2.0",
+    "url": "/downloads/strikeup-v1.2.0.apk",
+    "note": "Production APK — latest stable build",
+    "active": true,
+    "primary": true,
+    "count": 51
+  }
+]

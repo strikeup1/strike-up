@@ -1,0 +1,17 @@
+{
+  "name": "strikeup-backend",
+  "version": "1.1.0",
+  "description": "Strike Up — zero-dependency Node.js backend (API, auth, sessions, CSRF, rate limiting, file-backed storage)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": ["esports", "tournaments", "strike-up"],
+  "license": "UNLICENSED",
+  "private": true
+}

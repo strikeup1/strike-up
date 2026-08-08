@@ -1,0 +1,12 @@
+[
+  {
+    "id": "e9f1d45ccfb53c54",
+    "username": "owner",
+    "role": "owner",
+    "active": true,
+    "salt": "890b0bcd589d5192afc54b8bbe10db92",
+    "passwordHash": "dc560b3b86a3b304428fd0886c0be866d5fd1ee82110eb62ddd8963ae094c839ce03cc2d281f7a671c878ccfe02bac7f9cb0aec12c8531a7242e3c013af11cb8",
+    "createdAt": "2026-08-07T16:20:49.304Z",
+    "lastLogin": "2026-08-07T20:35:58.144Z"
+  }
+]
