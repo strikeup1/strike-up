@@ -17,8 +17,13 @@ import {
 const PORT = Number(process.env.PORT || 8080);
 const STATIC_ROOT = existsSync(path.resolve(import.meta.dirname, "frontend"))
   ? path.resolve(import.meta.dirname, "frontend")
+  : existsSync(path.resolve(process.cwd(), "frontend"))
+  ? path.resolve(process.cwd(), "frontend")
   : path.resolve(import.meta.dirname, "..", "frontend");
-const DOWNLOADS_ROOT = path.resolve(import.meta.dirname, "downloads");
+
+const DOWNLOADS_ROOT = existsSync(path.resolve(import.meta.dirname, "downloads"))
+  ? path.resolve(import.meta.dirname, "downloads")
+  : path.resolve(process.cwd(), "downloads");
 const MAX_BODY = 256 * 1024;
 
 const store = new Store();
