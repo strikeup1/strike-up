@@ -1,6 +1,6 @@
 import http from "node:http";
 import path from "node:path";
-import { promises as fs, createReadStream, existsSync } from "node:fs";
+import { promises as fs, createReadStream, createWriteStream, existsSync } from "node:fs";
 
 import { Store } from "./lib/store.js";
 import { SessionStore, LoginLimiter, SESSION_COOKIE, csrfOk } from "./lib/auth.js";
@@ -242,8 +242,9 @@ async function serveStatic(req, res, pathname) {
   if (decoded.includes("\0")) return send404(res);
 
   // APK builds — served from backend/downloads (protected from path traversal).
-  if (decoded === "/downloads" || decoded.startsWith("/downloads/")) {
-    const rel = decoded.slice("/downloads".length).replace(/^\/+/, "");
+  if (decoded === "/downloads" || decoded.startsWith("/downloads/") || decoded === "/download" || decoded.startsWith("/download/")) {
+    const prefix = decoded.startsWith("/downloads") ? "/downloads" : "/download";
+    const rel = decoded.slice(prefix.length).replace(/^\/+/, "");
     if (!rel) return send404(res);
     const target = path.resolve(DOWNLOADS_ROOT, rel);
     if (target !== DOWNLOADS_ROOT && !target.startsWith(DOWNLOADS_ROOT + path.sep)) {
@@ -585,6 +586,62 @@ async function handleDeleteDownload(req, res, id) {
   sendJson(res, 200, { ok: true });
 }
 
+async function handleUploadApk(req, res) {
+  const auth = await requireSession(req, res);
+  if (!auth) return;
+  if (!requireCsrf(req, res, auth.session)) return;
+
+  const rawName = req.headers["x-file-name"] || "strikeup-build.apk";
+  let filename = path.basename(decodeURIComponent(String(rawName))).replace(/[^a-zA-Z0-9._-]/g, "_");
+  if (!filename.toLowerCase().endsWith(".apk")) filename += ".apk";
+  if (!filename || filename === ".apk") filename = `strikeup-v${Date.now()}.apk`;
+
+  const targetPath = path.resolve(DOWNLOADS_ROOT, filename);
+  if (targetPath !== DOWNLOADS_ROOT && !targetPath.startsWith(DOWNLOADS_ROOT + path.sep)) {
+    return sendJson(res, 400, { error: "Invalid filename" });
+  }
+
+  const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200MB max
+  let uploadedSize = 0;
+
+  try {
+    await fs.mkdir(DOWNLOADS_ROOT, { recursive: true });
+    const writeStream = createWriteStream(targetPath);
+    let isAborted = false;
+
+    req.on("data", (chunk) => {
+      uploadedSize += chunk.length;
+      if (uploadedSize > MAX_FILE_SIZE) {
+        isAborted = true;
+        req.destroy();
+        writeStream.destroy();
+        fs.unlink(targetPath).catch(() => {});
+      }
+    });
+
+    req.pipe(writeStream);
+
+    writeStream.on("finish", () => {
+      if (isAborted) return sendJson(res, 413, { error: "File exceeds 200MB limit" });
+      const publicUrl = `/download/${filename}`;
+      sendJson(res, 200, {
+        ok: true,
+        url: publicUrl,
+        filename,
+        size: uploadedSize
+      });
+    });
+
+    writeStream.on("error", (err) => {
+      console.error("[upload-apk] write error:", err);
+      sendJson(res, 500, { error: "Failed to save file" });
+    });
+  } catch (err) {
+    console.error("[upload-apk] error:", err);
+    sendJson(res, 500, { error: "Upload failed" });
+  }
+}
+
 /* ----------------------------------- users ------------------------------------ */
 
 async function handleListUsers(req, res) {
@@ -733,6 +790,9 @@ async function handleAdminApi(req, res, method, pathname) {
     case "/api/admin/downloads":
       if (method === "GET") return handleGetDownloads(req, res);
       if (method === "POST") return handleCreateDownload(req, res);
+      break;
+    case "/api/admin/upload-apk":
+      if (method === "POST") return handleUploadApk(req, res);
       break;
     case "/api/admin/users":
       if (method === "GET") return handleListUsers(req, res);
