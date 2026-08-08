@@ -15,15 +15,34 @@ import {
 } from "./lib/sanitize.js";
 
 const PORT = Number(process.env.PORT || 8080);
-const STATIC_ROOT = existsSync(path.resolve(import.meta.dirname, "frontend"))
-  ? path.resolve(import.meta.dirname, "frontend")
-  : existsSync(path.resolve(process.cwd(), "frontend"))
-  ? path.resolve(process.cwd(), "frontend")
-  : path.resolve(import.meta.dirname, "..", "frontend");
+function getStaticRoot() {
+  const candidates = [
+    path.resolve(import.meta.dirname, "frontend"),
+    path.resolve(process.cwd(), "frontend"),
+    path.resolve(import.meta.dirname, "..", "frontend"),
+    path.resolve(process.cwd(), "backend", "frontend")
+  ];
+  for (const c of candidates) {
+    if (existsSync(path.join(c, "index.html"))) return c;
+  }
+  return candidates[0];
+}
 
-const DOWNLOADS_ROOT = existsSync(path.resolve(import.meta.dirname, "downloads"))
-  ? path.resolve(import.meta.dirname, "downloads")
-  : path.resolve(process.cwd(), "downloads");
+function getDownloadsRoot() {
+  const candidates = [
+    path.resolve(import.meta.dirname, "downloads"),
+    path.resolve(process.cwd(), "downloads"),
+    path.resolve(import.meta.dirname, "..", "downloads"),
+    path.resolve(process.cwd(), "backend", "downloads")
+  ];
+  for (const c of candidates) {
+    if (existsSync(c)) return c;
+  }
+  return candidates[0];
+}
+
+const STATIC_ROOT = getStaticRoot();
+const DOWNLOADS_ROOT = getDownloadsRoot();
 const MAX_BODY = 256 * 1024;
 
 const store = new Store();
