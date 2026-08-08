@@ -776,8 +776,12 @@ const server = http.createServer(async (req, res) => {
 
 await store.ensureSeed();
 
-server.listen(PORT, () => {
-  console.log(`Strike Up backend running → http://localhost:${PORT}`);
-  console.log(`  Public site : http://localhost:${PORT}/`);
-  console.log(`  Admin panel : http://localhost:${PORT}/0301560/admin`);
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`Strike Up backend running → http://localhost:${PORT}`);
+    console.log(`  Public site : http://localhost:${PORT}/`);
+    console.log(`  Admin panel : http://localhost:${PORT}/0301560/admin`);
+  });
+}
+
+export default server;
