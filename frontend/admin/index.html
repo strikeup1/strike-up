@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#07040f" />
+  <title>Strike Up — Admin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M17.5 4 8 18h6l-1.5 10L23 14h-6z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/css/admin.min.css" />
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="loginScreen" class="login-screen" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="white"><path d="M17.5 4 8 18h6l-1.5 10L23 14h-6z"/></svg>
+        </span>
+        <h1>Strike Up</h1>
+        <p class="login-note">Restricted area — authorized staff only.</p>
+      </div>
+      <label class="field">
+        <span class="field-label">Username</span>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span class="field-label">Password</span>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="loginError" class="login-error" role="alert" hidden></p>
+      <button id="loginBtn" type="submit" class="btn btn-primary btn-block">
+        <span class="btn-label">Sign in</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Admin app -->
+  <div id="app" class="app" hidden>
+    <header class="admin-header">
+      <div class="header-inner">
+        <a class="brand" href="/" target="_blank" rel="noopener">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="white"><path d="M17.5 4 8 18h6l-1.5 10L23 14h-6z"/></svg>
+          </span>
+          <span class="brand-name">Strike Up <em>Admin</em></span>
+        </a>
+
+        <nav class="tabs" id="tabBar" aria-label="Admin sections">
+          <button class="tab-btn" data-tab="overview" aria-selected="true">Overview</button>
+          <button class="tab-btn" data-tab="content">Content</button>
+          <button class="tab-btn" data-tab="downloads">Downloads</button>
+          <button class="tab-btn" data-tab="faq">FAQ</button>
+          <button class="tab-btn" data-tab="legal">Legal</button>
+          <button class="tab-btn" data-tab="contact">Contact</button>
+          <button class="tab-btn" data-tab="users" data-needs-manage hidden>Users</button>
+          <button class="tab-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <div class="header-user">
+          <span class="avatar" id="avatar" aria-hidden="true"></span>
+          <div class="header-user-id">
+            <strong id="headerUsername"></strong>
+            <span id="headerRole" class="role-badge"></span>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main" id="adminMain">
+      <section id="tab-overview" class="tab" role="tabpanel"></section>
+      <section id="tab-content" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-downloads" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-faq" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-legal" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-contact" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-users" class="tab" role="tabpanel" hidden></section>
+      <section id="tab-settings" class="tab" role="tabpanel" hidden></section>
+    </main>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script src="/assets/js/admin.min.js"></script>
+</body>
+</html>

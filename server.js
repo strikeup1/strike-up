@@ -1,6 +1,6 @@
 import http from "node:http";
 import path from "node:path";
-import { promises as fs, createReadStream } from "node:fs";
+import { promises as fs, createReadStream, existsSync } from "node:fs";
 
 import { Store } from "./lib/store.js";
 import { SessionStore, LoginLimiter, SESSION_COOKIE, csrfOk } from "./lib/auth.js";
@@ -15,7 +15,9 @@ import {
 } from "./lib/sanitize.js";
 
 const PORT = Number(process.env.PORT || 8080);
-const STATIC_ROOT = path.resolve(import.meta.dirname, "..", "frontend");
+const STATIC_ROOT = existsSync(path.resolve(import.meta.dirname, "frontend"))
+  ? path.resolve(import.meta.dirname, "frontend")
+  : path.resolve(import.meta.dirname, "..", "frontend");
 const DOWNLOADS_ROOT = path.resolve(import.meta.dirname, "downloads");
 const MAX_BODY = 256 * 1024;
 

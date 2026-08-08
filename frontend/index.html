@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" id="themeColor" />
+  <meta name="description" content="Strike Up — Free Fire & PUBG esports tournaments in Pakistan. Verified results, secure wallet, payouts in under 24 hours." />
+  <meta name="robots" content="index, follow" />
+  <title>Strike Up — Win Real Money. Compete in Real Matches.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M17.5 4 8 18h6l-1.5 10L23 14h-6z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/css/style.min.css" />
+  <script src="/assets/js/theme.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Announcement banner -->
+  <div id="announce" class="announce" role="region" aria-label="Announcement" hidden>
+    <p id="announceText" class="announce-text"></p>
+    <button id="announceClose" class="announce-close" type="button" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="white"><path d="M17.5 4 8 18h6l-1.5 10L23 14h-6z"/></svg>
+        </span>
+        <span class="brand-name" data-field="site.name">Strike Up</span>
+      </a>
+
+      <div class="desktop-nav" id="desktopNav">
+        <a href="#how" data-nav>How it works</a>
+        <a href="#features" data-nav>Features</a>
+        <a href="#ranks" data-nav>Ranks</a>
+        <a href="#wallet" data-nav>Wallet</a>
+        <a href="#faq" data-nav>FAQ</a>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" data-download>Download for Android</button>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span class="theme-thumb" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm header-cta" data-download>Download</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="ic-hamburger" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer (lives outside the header so position:fixed anchors to the viewport,
+       not to the header's backdrop-filter containing block) -->
+  <nav class="nav-links" id="navLinks" aria-label="Mobile navigation">
+    <a href="#how" data-nav>How it works</a>
+    <a href="#features" data-nav>Features</a>
+    <a href="#ranks" data-nav>Ranks</a>
+    <a href="#wallet" data-nav>Wallet</a>
+    <a href="#faq" data-nav>FAQ</a>
+    <button type="button" class="btn btn-primary btn-sm nav-cta" data-download>Download for Android</button>
+  </nav>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero-inner">
+        <span class="live-chip"><span class="live-dot" aria-hidden="true"></span><span data-field="hero.liveTag">LIVE</span></span>
+        <h1 class="hero-title">
+          <span data-field="hero.headline.0">Compete in real matches.</span>
+          <span class="grad-text" data-field="hero.headline.1">Win real money.</span>
+        </h1>
+        <p class="hero-sub" data-field="hero.subtitle"></p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary btn-lg" id="heroCtaPrimary">Enter the Arena</a>
+          <button type="button" class="btn btn-ghost btn-lg" data-download id="heroCtaSecondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download for Android
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong class="stat-num" id="playerCount" data-target="12400">0</strong>
+            <span>Players competing</span>
+          </div>
+          <div class="hero-stat">
+            <strong>100%</strong>
+            <span>Server-verified results</span>
+          </div>
+          <div class="hero-stat">
+            <strong>&lt; 24h</strong>
+            <span>Payout time</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust-strip" id="trustStrip" aria-label="Our guarantees">
+      <div class="trust-wrap"></div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-field="steps.eyebrow"></span>
+        <h2 data-field="steps.title"></h2>
+        <p class="sec-sub" data-field="steps.subtitle"></p>
+      </div>
+      <div class="steps" id="stepsList"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section alt">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-field="features.eyebrow"></span>
+        <h2 data-field="features.title"></h2>
+        <p class="sec-sub" data-field="features.subtitle"></p>
+      </div>
+      <div class="cards" id="featuresList"></div>
+    </section>
+
+    <!-- Ranks -->
+    <section id="ranks" class="section">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-field="ranks.eyebrow"></span>
+        <h2 data-field="ranks.title"></h2>
+        <p class="sec-sub" data-field="ranks.subtitle"></p>
+      </div>
+      <div class="rank-scroll" id="ranksList" tabindex="0" aria-label="Rank tiers"></div>
+    </section>
+
+    <!-- Wallet -->
+    <section id="wallet" class="section alt wallet-sec">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-field="wallet.eyebrow"></span>
+        <h2 data-field="wallet.title"></h2>
+        <p class="sec-sub" data-field="wallet.subtitle"></p>
+      </div>
+      <div class="wallet-card reveal" id="walletCard">
+        <div class="wc-top">
+          <div class="wc-balance">
+            <span class="wc-label">Available balance</span>
+            <strong class="wc-amount"><span class="wc-currency">PKR</span> <span id="walletBig">0</span></strong>
+          </div>
+          <span class="wc-verified">VERIFIED</span>
+        </div>
+        <ul class="wc-txns" id="walletTxnsBig"></ul>
+        <ul class="wc-bullets" id="walletBullets"></ul>
+        <p class="wc-note" id="walletNote"></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section alt">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Support</span>
+        <h2>Talk to a human.</h2>
+        <p class="sec-sub" data-field="contact.responseTime"></p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+      <div class="socials" id="socialsList"></div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section download-sec">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-field="cta.eyebrow"></span>
+        <h2 data-field="cta.title"></h2>
+        <p class="sec-sub" data-field="cta.subtitle"></p>
+      </div>
+      <div class="download-box reveal">
+        <div class="dl-grid">
+          <div class="dl-left">
+            <div class="dl-meta">
+              <span class="dl-chip dl-chip-version" id="dlVersion"></span>
+              <span class="dl-chip">No ads</span>
+              <span class="dl-chip">Secure</span>
+              <span class="dl-chip">Free</span>
+            </div>
+            <p class="dl-desc" id="dlDesc"></p>
+            <button type="button" class="btn btn-primary btn-xl" data-download>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span data-field="cta.buttonLabel"></span>
+            </button>
+            <div class="dl-stat">
+              <strong id="dlTotalNum">0</strong>
+              <span id="dlTotalLabel">downloads</span>
+            </div>
+          </div>
+        </div>
+        <div class="dl-changelog" id="dlChangelogBox" hidden>
+          <span class="dl-changelog-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          </span>
+          <div class="dl-changelog-body">
+            <h3>What's new</h3>
+            <p id="dlChangelog"></p>
+          </div>
+        </div>
+        <p class="dl-footnote" data-field="cta.footnote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="white"><path d="M17.5 4 8 18h6l-1.5 10L23 14h-6z"/></svg>
+          </span>
+          <span class="brand-name" data-field="site.name">Strike Up</span>
+        </a>
+        <p class="footer-tagline" data-field="footer.tagline"></p>
+        <button type="button" class="btn btn-primary btn-sm" data-download>Download for Android</button>
+      </div>
+      <div class="footer-cols" id="footerCols"></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="footerYear"></span> <span data-field="site.name">Strike Up</span>. All rights reserved.</p>
+      <div class="footer-legal-btns" id="footerLegal"></div>
+    </div>
+    <p class="footer-legal" data-field="footer.legal"></p>
+  </footer>
+
+  <!-- Legal modal -->
+  <div id="legalModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-panel" role="document">
+      <button type="button" class="modal-close" data-close aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-body">
+        <h2 id="legalTitle" class="modal-title"></h2>
+        <p class="modal-updated" id="legalUpdated"></p>
+        <div id="legalBody" class="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="scrollTop" class="scroll-top" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+  </div>
+
+  <script src="/assets/js/main.min.js" defer></script>
+</body>
+</html>
