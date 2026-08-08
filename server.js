@@ -800,6 +800,66 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end(req.method === "HEAD" ? "" : body);
     }
+    // Sitemap
+    if ((req.method === "GET" || req.method === "HEAD") && pathname === "/sitemap.xml") {
+      const BASE = "https://strikeuparena.vercel.app";
+      const now = new Date().toISOString().split("T")[0];
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${BASE}/</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${BASE}/#how</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${BASE}/#features</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>${BASE}/#ranks</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${BASE}/#faq</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${BASE}/#download</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>`;
+      res.writeHead(200, {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Content-Length": Buffer.byteLength(xml),
+        "Cache-Control": "public, max-age=86400"
+      });
+      return res.end(req.method === "HEAD" ? "" : xml);
+    }
+    // Robots
+    if ((req.method === "GET" || req.method === "HEAD") && pathname === "/robots.txt") {
+      const robots = `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /0301560/\nSitemap: https://strikeuparena.vercel.app/sitemap.xml\n`;
+      res.writeHead(200, {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": Buffer.byteLength(robots),
+        "Cache-Control": "public, max-age=86400"
+      });
+      return res.end(req.method === "HEAD" ? "" : robots);
+    }
     if (pathname.startsWith("/api/")) {
       if (pathname === "/api/content") {
         if (req.method !== "GET") return sendJson(res, 405, { error: "Method Not Allowed" });
