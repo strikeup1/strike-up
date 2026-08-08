@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "regions": ["waw1"],
   "builds": [
     {
       "src": "server.js",
